@@ -1,0 +1,20 @@
+
+// smartcar-compileSdk-override
+// Groovy twin of compile_sdk_override.gradle.kts (Flutter templates that still use
+// android/settings.gradle). Appended by setup.sh.
+gradle.beforeProject { p ->
+    p.afterEvaluate {
+        def androidExt = p.extensions.findByName("android")
+        if (androidExt != null) {
+            try {
+                androidExt.compileSdkVersion(36)
+            } catch (Throwable t) {
+                try {
+                    androidExt.compileSdk = 36
+                } catch (Throwable t2) {
+                    println("compileSdk override skipped for ${p.name}: ${t2.message}")
+                }
+            }
+        }
+    }
+}

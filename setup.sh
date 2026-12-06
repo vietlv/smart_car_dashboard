@@ -19,6 +19,18 @@ cp -rn "$TMP/app/." .
 for f in android/app/build.gradle android/app/build.gradle.kts; do
   [ -f "$f" ] && sed -i 's/com\.smartcar\.smart_car_dashboard/com.smartcar.dashboard/g' "$f"
 done
+# Raise compileSdk of every Android module to 36: plugins such as file_picker hardcode 34 but
+# their AndroidX dependencies now require 36+ ("checkDebugAarMetadata" failure otherwise).
+for pair in "android/settings.gradle.kts:scripts/gradle/compile_sdk_override.gradle.kts" \
+            "android/settings.gradle:scripts/gradle/compile_sdk_override.gradle"; do
+  target="${pair%%:*}"
+  snippet="${pair##*:}"
+  if [ -f "$target" ] && ! grep -q "smartcar-compileSdk-override" "$target"; then
+    cat "$snippet" >> "$target"
+    echo "Patched $target (compileSdk override)"
+  fi
+done
+
 # remove the generated MainActivity (we ship our own under com/smartcar/dashboard)
 rm -rf android/app/src/main/kotlin/com/smartcar/smart_car_dashboard
 
