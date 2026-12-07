@@ -28,6 +28,13 @@ abstract class NativeLauncher {
 
   /// Whether this activity is currently shown in Android multi-window mode.
   Future<bool> isInMultiWindowMode();
+
+  /// Whether some installed app can handle this intent [action] (optionally with data [uri]).
+  /// Kotlin only accepts a small allowlist of actions (dial, voice command, assist).
+  Future<bool> canHandleAction(String action, {String? uri});
+
+  /// Starts an activity for [action] (+ optional data [uri]). Never throws.
+  Future<bool> startAction(String action, {String? uri});
 }
 
 class MethodChannelNativeLauncher implements NativeLauncher {
@@ -77,4 +84,14 @@ class MethodChannelNativeLauncher implements NativeLauncher {
   @override
   Future<bool> isInMultiWindowMode() async =>
       (await _invoke<bool>('isInMultiWindowMode')) ?? false;
+
+  @override
+  Future<bool> canHandleAction(String action, {String? uri}) async =>
+      (await _invoke<bool>('canHandleAction', {'action': action, 'uri': uri})) ??
+      false;
+
+  @override
+  Future<bool> startAction(String action, {String? uri}) async =>
+      (await _invoke<bool>('startAction', {'action': action, 'uri': uri})) ??
+      false;
 }

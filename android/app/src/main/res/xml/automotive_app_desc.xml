@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Declares this app as an Android Auto MEDIA app (audio). Android Auto renders its own
+     driver-distraction-safe browse / now-playing UI from our MediaBrowserService. -->
+<automotiveApp>
+    <uses name="media" />
+</automotiveApp>

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:smart_car_dashboard/app/app_scope.dart';
 import 'package:smart_car_dashboard/core/theme/app_theme.dart';
+import 'package:smart_car_dashboard/features/car_audio/presentation/media_bar.dart';
 import 'package:smart_car_dashboard/features/car_audio/presentation/music_screen.dart';
 import 'package:smart_car_dashboard/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:smart_car_dashboard/features/favorites/presentation/favorites_screen.dart';
@@ -55,18 +56,28 @@ class _AppShellState extends State<AppShell> {
     final current = _screen ?? settings.defaultScreen;
     final sidebar = _Sidebar(current: current, onSelect: _go);
     final body = Expanded(
-      child: SafeArea(
-        child: KeyedSubtree(
-          key: ValueKey(current),
-          child: switch (current) {
-            AppScreen.dashboard => DashboardScreen(onNavigate: _go),
-            AppScreen.maps => const MapsScreen(),
-            AppScreen.youtube => const YouTubeScreen(),
-            AppScreen.music => const MusicScreen(),
-            AppScreen.favorites => const FavoritesScreen(),
-            AppScreen.settings => const SettingsScreen(),
-          },
-        ),
+      child: Column(
+        children: [
+          Expanded(
+            child: SafeArea(
+              bottom: false,
+              child: KeyedSubtree(
+                key: ValueKey(current),
+                child: switch (current) {
+                  AppScreen.dashboard => DashboardScreen(onNavigate: _go),
+                  AppScreen.maps => const MapsScreen(),
+                  AppScreen.youtube => const YouTubeScreen(),
+                  AppScreen.music => const MusicScreen(),
+                  AppScreen.favorites => const FavoritesScreen(),
+                  AppScreen.settings => const SettingsScreen(),
+                },
+              ),
+            ),
+          ),
+          // Always-visible media controls (the Music screen has its own).
+          if (current != AppScreen.music)
+            MediaBar(onOpenMusic: () => _go(AppScreen.music)),
+        ],
       ),
     );
     return Scaffold(

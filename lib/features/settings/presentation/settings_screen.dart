@@ -157,7 +157,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const Divider(),
             ListenableBuilder(
-              listenable: Listenable.merge([deps.maps, deps.youtube, deps.drivingMode]),
+              listenable: Listenable.merge(
+                  [deps.maps, deps.youtube, deps.shortcuts, deps.drivingMode]),
               builder: (context, _) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -180,6 +181,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     installed: deps.youtube.isInstalled,
                     checked: deps.youtube.hasChecked,
                     onInstall: deps.youtube.openPlayStore,
+                  ),
+                  _StatusLine(
+                    name: 'YouTube Music',
+                    installed: deps.shortcuts.youTubeMusicInstalled,
+                    checked: deps.shortcuts.hasChecked,
+                    onInstall: deps.shortcuts.openYouTubeMusicInPlayStore,
                   ),
                   ListTile(
                     title: Text(context.tr('set_vehicle_mode')),

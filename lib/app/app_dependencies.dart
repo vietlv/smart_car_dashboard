@@ -6,6 +6,7 @@ import 'package:smart_car_dashboard/features/car_audio/data/car_audio_controller
 import 'package:smart_car_dashboard/features/car_audio/data/car_audio_repository.dart';
 import 'package:smart_car_dashboard/features/maps/data/destination_repository.dart';
 import 'package:smart_car_dashboard/features/settings/data/settings_store.dart';
+import 'package:smart_car_dashboard/services/app_shortcuts/app_shortcut_service.dart';
 import 'package:smart_car_dashboard/services/audio/car_audio_handler.dart';
 import 'package:smart_car_dashboard/services/connectivity/connectivity_service.dart';
 import 'package:smart_car_dashboard/services/google_maps_launcher/google_maps_launcher_service.dart';
@@ -24,6 +25,7 @@ class AppDependencies {
     required this.connectivity,
     required this.maps,
     required this.youtube,
+    required this.shortcuts,
     required this.audioHandler,
     required this.audioRepo,
     required this.audioController,
@@ -37,6 +39,7 @@ class AppDependencies {
   final ConnectivityService connectivity;
   final GoogleMapsLauncherService maps;
   final YouTubeLauncherService youtube;
+  final AppShortcutService shortcuts;
   final CarAudioHandler audioHandler;
   final CarAudioRepository audioRepo;
   final CarAudioController audioController;
@@ -67,7 +70,8 @@ class AppDependencies {
       ),
     );
     final audioRepo = CarAudioRepository(prefs);
-    final audioController = CarAudioController(audioHandler, audioRepo);
+    final audioController = CarAudioController(audioHandler, audioRepo)
+      ..translate = settings.tr;
     unawaited(audioController.applyDefaults(settings.value));
 
     return AppDependencies(
@@ -78,6 +82,7 @@ class AppDependencies {
       connectivity: ConnectivityService(),
       maps: GoogleMapsLauncherService(native),
       youtube: YouTubeLauncherService(native, driving),
+      shortcuts: AppShortcutService(native),
       audioHandler: audioHandler,
       audioRepo: audioRepo,
       audioController: audioController,
@@ -91,6 +96,7 @@ class AppDependencies {
     unawaited(connectivity.start());
     unawaited(maps.refreshAvailability());
     unawaited(youtube.refreshAvailability());
+    unawaited(shortcuts.refreshAvailability());
     unawaited(gps.start());
   }
 
@@ -98,5 +104,6 @@ class AppDependencies {
   Future<void> refreshExternalApps() async {
     await maps.refreshAvailability();
     await youtube.refreshAvailability();
+    await shortcuts.refreshAvailability();
   }
 }

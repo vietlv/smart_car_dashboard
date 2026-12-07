@@ -136,6 +136,9 @@ class L10n {
     'unit_kmh': 'km/h',
     'unit_mph': 'mph',
     'gps_retry': 'Thử lại GPS',
+    'tile_ytmusic': 'YouTube Music',
+    'tile_phone': 'Điện thoại',
+    'tile_assistant': 'Trợ lý',
     'open_app_settings': 'Mở cài đặt ứng dụng',
   };
 
@@ -265,6 +268,9 @@ class L10n {
     'unit_kmh': 'km/h',
     'unit_mph': 'mph',
     'gps_retry': 'Retry GPS',
+    'tile_ytmusic': 'YouTube Music',
+    'tile_phone': 'Phone',
+    'tile_assistant': 'Assistant',
     'open_app_settings': 'Open app settings',
   };
 }

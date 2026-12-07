@@ -17,6 +17,13 @@ class CarAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   /// Last playback error message, for the UI to surface (null when none).
   final ValueNotifier<String?> lastError = ValueNotifier<String?>(null);
 
+  /// Browse tree for Android Auto / MediaBrowser clients (set by CarAudioController).
+  List<MediaItem> Function(String parentMediaId)? browseProvider;
+
+  /// Voice / browse entry points (set by CarAudioController).
+  Future<void> Function(String mediaId)? onPlayFromMediaId;
+  Future<void> Function(String query)? onPlayFromSearch;
+
   void _init() {
     _player.playbackEventStream.listen(
       (event) => playbackState.add(_toState(event)),
@@ -108,6 +115,23 @@ class CarAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
           ? AudioServiceShuffleMode.all
           : AudioServiceShuffleMode.none,
     );
+  }
+
+  @override
+  Future<List<MediaItem>> getChildren(String parentMediaId,
+          [Map<String, dynamic>? options]) async =>
+      browseProvider?.call(parentMediaId) ?? const <MediaItem>[];
+
+  @override
+  Future<void> playFromMediaId(String mediaId,
+      [Map<String, dynamic>? extras]) async {
+    await onPlayFromMediaId?.call(mediaId);
+  }
+
+  @override
+  Future<void> playFromSearch(String query,
+      [Map<String, dynamic>? extras]) async {
+    await onPlayFromSearch?.call(query);
   }
 
   @override

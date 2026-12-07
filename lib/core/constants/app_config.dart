@@ -7,6 +7,10 @@ class AppConfig {
   static const mapsPackage = 'com.google.android.apps.maps';
   static const youtubePackage = 'com.google.android.youtube';
 
+  /// YouTube Music is an audio-first app with its own driving-safe UX, so (unlike YouTube
+  /// video) it stays available while driving.
+  static const youtubeMusicPackage = 'com.google.android.apps.youtube.music';
+
   /// A GPS sample older than this is not considered reliable for granting Parking Mode.
   static const gpsFreshFor = Duration(seconds: 10);
 

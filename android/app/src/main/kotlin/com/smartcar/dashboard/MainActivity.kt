@@ -23,7 +23,10 @@ class MainActivity : AudioServiceActivity() {
     private fun handle(launcher: AppLauncher, call: MethodCall, result: MethodChannel.Result) {
         val pkg = call.argument<String>("package")
         val uri = call.argument<String>("uri")
+        val action = call.argument<String>("action")
         when (call.method) {
+            "canHandleAction" -> result.success(launcher.canHandleAction(action, uri))
+            "startAction" -> result.success(launcher.startAction(action, uri))
             "isAppInstalled" -> result.success(launcher.isAppInstalled(pkg))
             "canHandleUri" -> result.success(launcher.canHandleUri(uri))
             "openUri" -> result.success(launcher.openUri(uri, pkg))

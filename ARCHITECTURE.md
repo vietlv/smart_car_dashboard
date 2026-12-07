@@ -48,6 +48,20 @@ android/app/src/main/
 
 Sai khác so với bản mô tả ban đầu: không có thư mục `data/domain/presentation` rỗng cho `vehicle_status`; thư mục `services/media_session` không tạo riêng vì MediaSession do `audio_service` quản lý bên trong `CarAudioHandler`.
 
+## 2b. Giao diện kiểu Android Auto và shortcut
+
+- `DashboardScreen`: dải trạng thái (đồng hồ, tốc độ GPS, chip GPS/mạng) + lưới ô lớn 4x2 (3 cột nếu màn hẹp). Ô có huy hiệu: khóa (YouTube khi đang lái) hoặc cảnh báo (app chưa cài).
+- `MediaBar` (trong `AppShell`): thanh nhạc + nút điều khiển luôn hiện, ẩn ở màn hình Nhạc.
+- `AppShortcutService`: YouTube Music (`openApp`), Điện thoại (`ACTION_DIAL`, `tel:`), Trợ lý (`VOICE_COMMAND`, dự phòng `ASSIST`). **Không phụ thuộc `DrivingModeService`**, nên dùng được khi đang lái. Kotlin `AppLauncher.startAction` chỉ chấp nhận 3 action trong allowlist.
+- YouTube video vẫn đi qua `YouTubeLauncherService` và bị khóa khi đang lái; ô YouTube khi đang lái chỉ mở hộp thoại xác nhận đỗ xe (có kiểm tra GPS), không mở YouTube trực tiếp.
+
+## 2c. Android Auto (media app)
+
+- `res/xml/automotive_app_desc.xml` (`<uses name="media"/>`) + meta-data `com.google.android.gms.car.application` trong manifest.
+- Service `AudioService` của `audio_service` đã là `MediaBrowserService`; `CarAudioHandler` bổ sung `getChildren`, `playFromMediaId`, `playFromSearch`, ủy quyền cho `CarAudioController`.
+- Cây duyệt (`BrowseTree`, thuần Dart, có test): `root` → `library` / `favorites` / `recent`. MediaItem id = đường dẫn file.
+- Chỉ là kênh âm thanh. Không có video, không có UI tùy ý trên màn hình xe; việc đó nằm ngoài phạm vi Android Auto.
+
 ## 3. Luồng mở Google Maps
 
 ```

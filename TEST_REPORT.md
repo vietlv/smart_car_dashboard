@@ -27,6 +27,27 @@ Các unit test đã được viết và đối chiếu bằng cách đọc code,
 | 17 | Khởi động lại thiết bị | Bật "Tự khởi động" > reboot > app có mở không (phụ thuộc ROM) | ☐ |
 | 18 | Chia đôi màn hình (mục 7 brief) | Thử kéo Google Maps cạnh Dashboard bằng tính năng của ROM; xem Settings hiển thị `mw_yes` | ☐ |
 
+## Hạng mục thêm cho giao diện kiểu Android Auto
+
+| # | Hạng mục | Cách kiểm | Kết quả |
+|---|---|---|---|
+| 19 | Lưới ô lớn hiển thị vừa màn hình 7"/10"/12" | Quan sát; thử chia đôi màn hình | ☐ |
+| 20 | Thanh nhạc luôn hiện, điều khiển được khi ở màn hình khác | Phát nhạc, chuyển Maps/Cài đặt | ☐ |
+| 21 | YouTube Music mở được khi đang lái | Xe chạy, bấm ô YouTube Music | ☐ |
+| 22 | Điện thoại mở trình quay số | Bấm ô Điện thoại | ☐ |
+| 23 | Trợ lý mở Google Assistant / trợ lý của đầu máy | Bấm ô Trợ lý | ☐ |
+| 24 | Ô YouTube khi đang lái chỉ hiện xác nhận đỗ xe, không mở YouTube | Xe chạy > bấm ô YouTube > xác nhận | ☐ |
+
+## Hạng mục thêm cho Android Auto (cần xe thật hoặc Desktop Head Unit)
+
+| # | Hạng mục | Cách kiểm | Kết quả |
+|---|---|---|---|
+| 25 | App xuất hiện trong Media của Android Auto | Bật Unknown sources, cắm xe / dùng Desktop Head Unit | ☐ |
+| 26 | Duyệt Thư viện / Yêu thích / Gần đây | Trên màn hình xe | ☐ |
+| 27 | Chạm bài trên xe thì phát, nút trước/sau/tạm dừng hoạt động | Trên màn hình xe | ☐ |
+| 28 | Giọng nói "phát <tên bài>" | Nói với Google Assistant trên xe | ☐ |
+| 29 | Thêm bài mới rồi kết nối lại, danh sách cập nhật | Thêm nhạc trên điện thoại, ngắt/nối lại | ☐ |
+
 ## Unit test đã viết (chạy bằng `flutter test`)
 
 | File | Nội dung |
@@ -37,6 +58,8 @@ Các unit test đã được viết và đối chiếu bằng cách đọc code,
 | `youtube_launcher_service_test.dart` | Khóa khi đang lái, mở khi đỗ, khóa lại khi xe chạy, input sai |
 | `driving_mode_service_test.dart` | Mặc định an toàn, xác nhận, GPS mới/cũ, ngưỡng 0,5 / 1,5 m/s, tự về Driving |
 | `settings_store_test.dart` | Mặc định, lưu/đọc lại, giá trị hỏng, khóa `auto_start`, i18n |
+| `browse_tree_test.dart` | Cây duyệt Android Auto: folder gốc, danh sách bài, tìm theo giọng nói |
+| `app_shortcut_service_test.dart` | YouTube Music / điện thoại / trợ lý: phát hiện, mở, dự phòng ASSIST, thiếu app |
 | `car_audio_repository_test.dart` | Thư viện, yêu thích, gần đây, JSON hỏng |
 | `formatters_test.dart` | Đổi đơn vị tốc độ, la bàn, thời gian, ngày |
 

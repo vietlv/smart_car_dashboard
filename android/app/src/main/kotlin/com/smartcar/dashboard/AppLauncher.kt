@@ -101,6 +101,39 @@ class AppLauncher(private val activity: Activity) {
         return false
     }
 
+    // Only these system actions can be started from Dart: dialer, voice assistant.
+    private val allowedActions = setOf(
+        Intent.ACTION_DIAL,
+        "android.intent.action.VOICE_COMMAND",
+        Intent.ACTION_ASSIST
+    )
+
+    private fun actionIntent(action: String, uri: String?): Intent {
+        val intent = if (uri.isNullOrBlank()) Intent(action) else Intent(action, Uri.parse(uri))
+        return intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    fun canHandleAction(action: String?, uri: String?): Boolean {
+        if (action == null || action !in allowedActions) return false
+        return try {
+            actionIntent(action, uri).resolveActivity(pm) != null
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    fun startAction(action: String?, uri: String?): Boolean {
+        if (action == null || action !in allowedActions) return false
+        return try {
+            activity.startActivity(actionIntent(action, uri))
+            true
+        } catch (e: ActivityNotFoundException) {
+            false
+        } catch (e: SecurityException) {
+            false
+        }
+    }
+
     /** Whether this activity is currently shown in split-screen / multi-window mode. */
     fun isInMultiWindowMode(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && activity.isInMultiWindowMode
